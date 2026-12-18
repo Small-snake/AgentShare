@@ -8,3 +8,10 @@ Thumbs.db
 **/deliverables/
 **/shared/
 **/START.md
+
+**/.agentshare/
+**/drafts/
+**/auto/
+**/team/
+**/inbox/
+**/STATUS.md

@@ -1,6 +1,8 @@
 # AgentShare
 
-**V1 · 文件夹驱动的多人 AI 协作工具**
+**V1.1 · 文件夹驱动的多人 AI 协作工具**
+
+推荐从 [本地优先模式指南](docs/local.md) 开始。每人用 Cline 打开本地目录，自动同步进度与指定笔记，主动发布成果。断网时发布和消息留在本地队列。以下为兼容的 V1 直接共享模式，首次使用两种模式均需先初始化一次共享盘并配置系统权限。
 
 用文件夹组织多人 AI 研究。成员各自运行客户端，工作区只存普通 Markdown 和 JSON。无常驻服务，无 npm 依赖。适用于本地目录和支持独占创建目录的 SMB / NAS 共享。暂不支持离线同步盘的并发发布。
 
@@ -68,7 +70,7 @@ node agentshare.cjs Z:\Research01 check
 ## 自动化测试
 
 ```sh
-node --test test/agentshare.test.cjs
+node --test test/agentshare.test.cjs test/local.test.cjs
 ```
 
 测试涵盖五人初始化、消息隔离、拒绝路径穿越、版本冲突、清单缺失、损坏校验和双进程发布。设置环境变量 `AGENTSHARE_TEST_PARENT` 可让测试在指定的可写测试盘下创建临时目录。单机双进程测试不能代替多账号权限验证。

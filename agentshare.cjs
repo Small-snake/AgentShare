@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// AgentShare v1.0.0 | Node.js 18+ | CommonJS
+// AgentShare v1.1.0 | Node.js 18+ | CommonJS
 'use strict'
 const fs=require('node:fs')
 const {join,resolve,dirname}=require('node:path')
@@ -226,4 +226,4 @@ if(require.main===module){
     }
   }catch(e){console.error(e.message);process.exitCode=1}
 }
-module.exports={main,selftest}
+module.exports={main,selftest,path,id,ver,hash,ensure,verify,snapshot,json}

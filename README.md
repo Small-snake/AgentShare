@@ -1,6 +1,14 @@
 # AgentShare
 
-**V1.2 · 多人 AI 研究工作区**
+**V1.3 · 多人 AI 研究工作区**
+
+### Windows 用户从这里开始
+
+打开 [Actions](https://github.com/Small-snake/AgentShare/actions/workflows/test.yml)，登录 GitHub 后选择最新成功的 main 构建，在 Artifacts 下载 **AgentShare-Windows-x64**，解压后双击 **Start.cmd**。负责人选 1 建组，其他成员导入各自的邀请，下次回车继续。
+
+[详细操作说明与故障处理](docs/quick.md) · Windows 便携包带 Node.js，GitHub Code 下载的源码包不带运行环境。
+
+### 手动部署
 
 **局域网允许常驻服务时**，请使用 [五人局域网接入指南](docs/lan.md)。需要 Node.js 24，使用 HTTPS 和服务端本地 SQLite。每人保留自己的 Cline、模型和草稿。两种模式数据独立，请选一种使用。
 

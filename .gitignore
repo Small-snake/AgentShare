@@ -21,3 +21,6 @@ Thumbs.db
 *.main.json
 *.key
 **/PROJECT.md
+*.agentshare
+**/profile.json
+**/.AgentShare/

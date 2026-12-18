@@ -87,3 +87,27 @@ test('agents are isolated and the same queue can be replayed safely',t=>{
   put(a,'.agentshare/sync.lock','123')
   assert.throws(()=>run(a,'sync'))
 })
+
+test('interrupted index commit replays a reverted status and rejects duplicate pending versions',t=>{
+  const {a,remote}=setup(t)
+  const home=join(remote,'members/alice/agents/main')
+  put(a,'STATUS.md','A')
+  run(a,'sync')
+  const rename=fs.renameSync
+  try{
+    fs.renameSync=function(src,dst){
+      if(dst===join(home,'.local-index.json')) throw Error('interrupted')
+      return rename(src,dst)
+    }
+    put(a,'STATUS.md','B')
+    assert.throws(()=>run(a,'sync'))
+  }finally{fs.renameSync=rename}
+  put(a,'STATUS.md','A')
+  run(a,'sync')
+  assert.equal(read(home,'STATUS.md'),'A')
+  put(a,'drafts/note.md','one')
+  run(a,'publish','note','1')
+  assert.throws(()=>run(a,'publish','note','1'))
+  fs.unlinkSync(join(home,'.local-index.json'))
+  assert.throws(()=>run(a,'sync'))
+})

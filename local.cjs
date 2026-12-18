@@ -67,7 +67,11 @@ function enqueue(p,c,cmd,args){
     job.body=value
   }
   job.sha=hash(job.body)
-  atomic(p('.agentshare','queue',job.id+'.json'),json(job))
+  if(cmd==='publish'){
+    // Single reservation per pending topic/version, even across CLI processes.
+    job.id=hash(job.topic+'/'+job.version).slice(0,36)
+    create(p('.agentshare','queue',job.id+'.json'),json(job))
+  }else atomic(p('.agentshare','queue',job.id+'.json'),json(job))
   return {queued:job.id}
 }
 
@@ -89,17 +93,27 @@ function deliver(home,c,job,file){
   if(!fs.existsSync(dest)){
     // Stage on the same volume. A failed transfer leaves only an invisible temporary folder.
     const tmp=safe(home,'.stage-'+randomUUID())
+    mkdir(dirname(dest))
     snapshot(tmp,key,job.body)
-    fs.renameSync(tmp,dest)
+    try { fs.renameSync(tmp,dest) }
+    catch(e){ fs.rmSync(tmp,{recursive:true,force:true}); throw e }
   }
   ensure(hash(verify(dest,key))===job.sha,'Version conflict: '+key)
   return ['published/'+topic+'/'+v,job.sha]
 }
 function push(home,p,c,report){
   const index=safe(home,'.local-index.json')
-  const old=fs.existsSync(index)?read(index):'{}'
+  const known=p('.agentshare','indexed')
+  const dirty=p('.agentshare','dirty')
+  const retry=fs.existsSync(dirty)
+  let old
+  try { old=read(index) } catch(e){
+    if(e.code!=='ENOENT' || fs.existsSync(known)) throw e
+    old='{}'
+  }
   const entries=new Map(Object.entries(JSON.parse(old)))
   const done=[]
+  let marked=retry
   for(const file of list(p('.agentshare','queue')).filter(f=>f.endsWith('.json'))){
     try{
       const q=p('.agentshare','queue',file)
@@ -111,7 +125,8 @@ function push(home,p,c,report){
   function upload(...parts){
     const data=fs.readFileSync(p(...parts))
     const sha=hash(data),key=parts.join('/')
-    if(entries.get(key)===sha) return
+    if(!retry && entries.get(key)===sha) return
+    if(!marked){create(dirty,'1');marked=true}
     atomic(safe(home,...parts),data)
     entries.set(key,sha)
   }
@@ -123,6 +138,8 @@ function push(home,p,c,report){
   }
   const next=json(Object.fromEntries(entries))
   if(next!==old) atomic(index,next)
+  if(!fs.existsSync(known)) create(known,'1')
+  if(marked && !report.errors.length) fs.unlinkSync(dirty)
   for(const file of done) fs.unlinkSync(file)
 }
 
@@ -222,4 +239,4 @@ if(require.main===module){
   }
   tick()
 }
-module.exports={run}
+module.exports={run,atomic,enqueue,md}

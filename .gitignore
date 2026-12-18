@@ -15,3 +15,9 @@ Thumbs.db
 **/team/
 **/inbox/
 **/STATUS.md
+*.pem
+*.db*
+**/server.json
+*.main.json
+*.key
+**/PROJECT.md

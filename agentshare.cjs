@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// AgentShare v1.1.0 | Node.js 18+ | CommonJS
+// AgentShare v1.2.0 | Node.js 18+ | CommonJS
 'use strict'
 const fs=require('node:fs')
 const {join,resolve,dirname}=require('node:path')

@@ -27,3 +27,6 @@
 | [p5](members/p5/STATUS.md) | 待填 | 交叉评审、找反例和风险 | p2 至 p4 的证据 |
 
 公共区：[需求](shared/requirements/README.md) · [参考资料](shared/references/README.md) · [决策记录](shared/decisions/README.md) · [会议纪要](shared/meetings/README.md) · [最终报告](deliverables/REPORT.md)
+
+
+代码协作：[接入与权限](shared/code/README.md) · [代码基线](shared/code/BASELINE.md) · [验收追踪](shared/validation/TRACE.md) · [交付检查](deliverables/CHECKLIST.md)
